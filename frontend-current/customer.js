@@ -1,13 +1,17 @@
 import {cost} from '/price.mjs'
 'use strict';
 const cards=document.querySelector('#cards'), form=document.querySelector('#request-form'), gallery=document.querySelector('#gallery');
+const daily=document.body.classList.contains('daily-home');
+const submitButton=form.querySelector('button[type=submit]');
+submitButton.disabled=true;
 const districts=['Центр','Вишневец','Девятовка','Форты','Автовокзал','Фолюш'];
 const mapAddresses={
  1:'https://yandex.by/maps/10274/grodno/house/ZkoYfgRnQUQGQFtpfXp5eXRlZg%3D%3D/',
  2:'https://yandex.by/maps/10274/grodno/house/ZkoYfgNoS0IAQFtpfXp1d35lbQ%3D%3D/',
  3:'https://yandex.by/maps/10274/grodno/house/ZkoYfgdlSE0DQFtpfXp5eHRiZQ%3D%3D/',
 };
-const data=await (await fetch('/api/catalog')).json(),flats=data.flats;
+const data=await (await fetch('/api/catalog',{cache:'no-store'})).json(),flats=data.flats;
+if(!Array.isArray(flats))throw new Error('Каталог недоступен');
 const nav=document.createElement('nav');nav.className='shell catalog-modes'
 for(const item of data.menu){const a=document.createElement('a');a.textContent=item.name;a.href=item.href;a.className='button secondary';nav.append(a)}
 if(data.menu.length)document.querySelector('header').after(nav)
@@ -15,22 +19,22 @@ form.elements.flat.length=1;form.elements.flat.required=true;form.elements.guest
 const originalBeds={1:{rooms:2,beds:2,places:'2+2'},2:{rooms:2,beds:3,places:'2+2+2'},3:{rooms:2,beds:3,places:'2+2+1'}};
 for(const f of flats){
  const approved=originalBeds[f.id];
- const showPlaces=approved&&f.beds===approved.beds;
- f.title=approved&&f.rooms===approved.rooms?'2-х комнатная квартира':'Квартира '+String(f.id).padStart(2,'0')
+ const places=f.sleepingPlaces||(approved&&f.beds===approved.beds?approved.places:'');
+ f.title=f.rooms>0?f.rooms+'-х комнатная квартира':'Квартира '+String(f.id).padStart(2,'0')
  const el=document.createElement('article');el.className='card';el.innerHTML='<div class="visual"><a class="cover" href="/apartments/03/" aria-label="Открыть квартиру 03"><span><b>0'+f.id+'</b>Место для фото</span></a><input type="file" id="photo-'+f.id+'" class="upload" accept="image/*" multiple><label for="photo-'+f.id+'" class="file-button">Примерить</label></div><div class="card-body"><h3><a href="/apartments/0'+f.id+'/">'+f.title+'</a></h3><p class="small">Адрес и район будут добавлены</p><div class="stats"><span>Гостей: —</span><span>Кроватей: —</span><span>Комнат: —</span><span>Площадь: — м²</span></div><div class="actions"><button type="button" class="button secondary gallery-button">Фото</button><span class="rate"><strong>от 40 BYN</strong> / чел. / сутки</span><button type="button" class="button select-flat">Выбрать</button></div></div>';
  f.card=el; cards.append(el);
 
  const num=String(f.id).padStart(2,'0')
- f.address=f.name+' · '+f.district;f.label=f.city+' · '+f.name
+ f.address=f.name+' · '+(f.neighborhood?f.neighborhood+' / ':'')+f.district;f.label=f.city+' · '+f.name
  form.elements.flat.add(new Option(f.label,f.label))
  el.id='apartment-'+num
  el.querySelector('.visual').innerHTML='<a class="cover"><img></a>'
- for(const link of el.querySelectorAll('a'))link.href='/apartments/'+num+'/'
+ for(const link of el.querySelectorAll('a'))link.href='/apartments/'+num+'/'+(daily?'?mode=daily':'')
  el.querySelector('img').src=f.images[0];el.querySelector('img').alt=f.name
  el.querySelector('.gallery-button').textContent=f.images.length+' фото'
  f.min=Math.min(...f.prices,...f.periods.flatMap(p=>p.prices))
  el.querySelector('.rate strong').textContent='от '+f.min+' BYN'
- el.querySelector('.stats').innerHTML='<span>Гостей: '+f.guests+'</span><span>Кроватей: '+f.beds+'</span><span>'+(showPlaces?'Спальных мест: '+approved.places:'Комнат: '+f.rooms)+'</span><span>Площадь: '+f.area+' м²</span>'
+ el.querySelector('.stats').innerHTML='<span>Гостей: '+f.guests+'</span><span>Кроватей: '+f.beds+'</span><span>'+(places?'Спальных мест: '+places:'Комнат: '+f.rooms)+'</span>'+(f.area?'<span>Площадь: '+f.area+' м²</span>':'')
   const addressLink=document.createElement('a');
   addressLink.className='card-map-link';
   addressLink.href=(!f.edited&&mapAddresses[f.id])||'https://yandex.by/maps/?text='+encodeURIComponent(f.label);
@@ -63,7 +67,7 @@ for(const f of flats){
   el.querySelector('.card-body').prepend(appliances);
  f.input=el.querySelector('input');f.visual=el.querySelector('.visual');f.input?.addEventListener('change',()=>loadPhotos(f));
  el.querySelector('.gallery-button').addEventListener('click',()=>{selected=f;position=0;renderGallery();gallery.showModal()});
- el.querySelector('.select-flat')?.addEventListener('click',()=>{form.elements.flat.value=f.label||f.title;renderNightPrice();scheduleAvailability();location.hash='request';form.elements.arrival.focus({preventScroll:true})});
+ el.querySelector('.select-flat')?.addEventListener('click',()=>{form.elements.flat.value=f.label||f.title;form.elements.flat.dispatchEvent(new Event('change',{bubbles:true}));location.hash='request';const field=[form.elements.arrival,form.elements.departure,form.elements.guests].find(x=>!x.value||!x.validity.valid)||form.elements.contact;field.focus({preventScroll:true})});
 }
 let selected,position=0;
 function loadPhotos(f){
@@ -136,18 +140,26 @@ result.replaceChildren()
 const status=document.createElement('p'),refresh=document.createElement('button')
 refresh.type='button';refresh.className='button secondary';refresh.textContent='Проверить статус'
 result.append(status,refresh)
-const consent=document.createElement('p');consent.textContent='Нажимая кнопку, вы передаёте контакты владельцу выбранной квартиры для согласования бронирования.';submit.before(consent)
+const consent=document.createElement('p');consent.className='intro';consent.textContent='Нажимая кнопку, вы передаёте свой телефон владельцу выбранного объекта для согласования и бронирования.';submit.before(consent)
+const actionRow=document.createElement('div');actionRow.className='request-actions';submit.before(actionRow);actionRow.append(submit);
+const telegram=document.createElement('a');telegram.className='button telegram-open';telegram.textContent='Telegram-бот';telegram.setAttribute('aria-disabled','true');telegram.tabIndex=-1;telegram.target='_blank';telegram.rel='noopener noreferrer';actionRow.append(telegram);
+const telegramTip=document.createElement('p');telegramTip.className='intro telegram-tip';telegramTip.textContent='После отправки заявки откройте бота и нажмите «Запустить», чтобы получать уведомления.';actionRow.after(telegramTip);
+function setTelegram(url){if(typeof url==='string'&&/^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}(?:\?start=web_[a-f0-9]{48})?$/.test(url)){telegram.href=url;telegram.removeAttribute('aria-disabled');telegram.removeAttribute('tabindex')}}
+fetch('/api/telegram-info',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(r=>{if(!telegram.href.includes('?start='))setTelegram(r.url)}).catch(()=>{});
+form.elements.contact.maxLength=32;form.elements.contact.minLength=8;
+submit.disabled=false;
 const post=async(path,p)=>{const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});return r.json()}
 let code
 refresh.onclick=async()=>{try{const r=await post('status',{code});status.textContent=({yes:'Бронь подтверждена',no:'Владелец отказал',wait:'Ожидаем решения владельца',cancel:'Бронь отменена',expired:'Срок заявки истёк'})[r.state]||'Уточните статус по телефону'}catch{status.textContent='Ошибка связи'}}
 form.addEventListener('submit',async e=>{
- e.preventDefault();validateDates();if(!form.reportValidity())return
+ e.preventDefault();if(submit.disabled)return;validateDates();if(!form.reportValidity())return
  const p=Object.fromEntries(new FormData(form)),flat=flats.find(f=>f.label===p.flat)
+ if(!flat)return;
  submit.disabled=true;result.hidden=false;refresh.hidden=true;status.textContent='Отправляем заявку…'
  try{
- const r=await post('request',{...p,flat:flat.id,guests:+p.guests,a:p.arrival,b:p.departure,amount:renderNightPrice().amount})
+ const r=await post('request',{...p,audience:daily?'daily':'organization',flat:flat.id,guests:+p.guests,a:p.arrival,b:p.departure,amount:renderNightPrice().amount})
  if(r.error){status.textContent=r.error;return}
- code=r.code;refresh.hidden=false
+ code=r.code;refresh.hidden=false;setTelegram(r.telegram_url);if(r.telegram_url)telegramTip.textContent='Откройте Telegram-бота и нажмите «Запустить», чтобы получать статус этой заявки.'
  status.textContent='Заявка № '+r.id+(r.sent?' отправлена владельцу.':' сохранена, доставка пока не подтверждена. Свяжитесь с нами по телефону.')+' Бронь требует подтверждения.'
  }catch{status.textContent='Нет связи. Уточните получение заявки по телефону.'}finally{submit.disabled=false}
 })
@@ -166,7 +178,8 @@ openLinkedGallery();
 const requestedFlat = flats.find(f => f.id === Number(new URLSearchParams(location.search).get('flat')));
 if(requestedFlat && location.hash==='#request'){
  form.elements.flat.value=requestedFlat.label||requestedFlat.title;
- history.replaceState(null,'','/#request');
+ form.elements.flat.dispatchEvent(new Event('change',{bubbles:true}));
+ const u=new URL(location.href);u.searchParams.delete('flat');history.replaceState(null,'',u.pathname+u.search+u.hash);
 }
 renderNightPrice();
 

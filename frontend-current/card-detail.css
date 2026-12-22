@@ -75,3 +75,33 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:740px){.amen.amen-icons>.amen-layout{grid-template-columns:minmax(0,1fr);gap:16px}}
 
 .stay-times dd.stay-pending{color:var(--muted);font-size:.875rem;font-weight:400}
+/* Detail pages: capsule actions, compact back-to-catalog controls. */
+:root body:not(.home) .overview-actions .button,
+:root body:not(.home) .end .button{border-radius:999px}
+:root[data-theme="light"] body:not(.home) .overview-actions .button.secondary{background:#42464b;color:#fff;border-color:#42464b}
+:root[data-theme="light"] body:not(.home) .overview-actions .button.secondary:hover{background:#34373b;color:#fff;border-color:#34373b}
+:root body:not(.home) main.shell>a.back,
+:root body:not(.home) .end>a:not(.button){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;width:max-content;max-width:100%;padding:5px 13px;border-radius:999px;font-size:.82rem;font-weight:650;line-height:1.2;text-decoration:none;background:#e4bd76;color:#181411;border:1px solid #e4bd76}
+:root body:not(.home) main.shell>a.back{margin:12px 0}
+:root[data-theme="light"] body:not(.home) main.shell>a.back,
+:root[data-theme="light"] body:not(.home) .end>a:not(.button){background:#e2e5e8;color:#17191b;border-color:#e2e5e8}
+/* Repeat the latest two-line home logo on each apartment detail page. */
+:root body:not(.home) header .mast.detail-mast-centered{display:flex;justify-content:center;align-items:center;text-align:center;padding:15px 0;min-height:77px}
+:root body:not(.home) header .mast.detail-mast-centered>.brand{display:flex;flex-direction:column;justify-content:center;align-items:center;width:calc(100% - 104px);max-width:calc(100% - 104px);height:2.48em;min-height:2.48em;flex-shrink:0;gap:.13em;font-size:clamp(1.05rem,2.05vw,1.9rem);line-height:1.24;white-space:normal;text-align:center}
+:root body:not(.home) header .mast.detail-mast-centered>.brand>.detail-mast-main{font-family:Georgia,'Times New Roman',serif;font-size:1.13em;line-height:1.06;font-weight:500;letter-spacing:-.025em;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:.12em}
+:root body:not(.home) header .mast.detail-mast-centered>.brand>.detail-mast-sub{font-family:system-ui,Arial,sans-serif;font-style:normal;text-transform:uppercase;font-size:.55em;line-height:1.25;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+:root body:not(.home) header .mast.detail-mast-daily>.brand>.detail-mast-sub{font-size:.64em;letter-spacing:.085em}
+@media(max-width:760px){
+ :root body:not(.home) header .mast.detail-mast-centered{padding:13px 0}
+ :root body:not(.home) header .mast.detail-mast-centered>.brand{width:calc(100% - 88px);max-width:calc(100% - 88px);height:5.2em;min-height:5.2em;font-size:clamp(1.02rem,4.35vw,1.4rem)}
+ :root body:not(.home) header .mast.detail-mast-centered>.brand>.detail-mast-main{font-size:clamp(.95rem,4.7vw,1.43rem)}
+ :root body:not(.home) header .mast.detail-mast-centered>.brand>.detail-mast-sub{font-size:clamp(.59rem,2.4vw,.8rem);line-height:1.22}
+ :root body:not(.home) header .mast.detail-mast-daily>.brand>.detail-mast-sub{font-size:clamp(.62rem,2.9vw,.9rem)}
+}
+/* Give the primary bottom booking action priority over the catalog link. */
+:root body:not(.home) .end .button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;width:min(100%,440px);min-height:54px;padding:12px 24px;font-size:1.04rem}
+@media(max-width:760px){
+ :root body:not(.home) .end{flex-direction:column;align-items:stretch;gap:12px}
+ :root body:not(.home) .end .button{width:100%;max-width:100%;min-height:56px}
+ :root body:not(.home) .end>a:not(.button){align-self:flex-end}
+}

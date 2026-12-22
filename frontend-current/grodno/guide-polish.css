@@ -1,0 +1,15 @@
+/* Tourist identity shared with the home and apartment pages. */
+:root .travel-guide header .mast.guide-mast-centered{display:flex;justify-content:center;align-items:center;text-align:center;padding:15px 0;min-height:77px}
+:root .travel-guide header .mast.guide-mast-centered>.brand{display:flex;flex-direction:column;justify-content:center;align-items:center;width:calc(100% - 104px);max-width:calc(100% - 104px);height:2.48em;min-height:2.48em;flex-shrink:0;gap:.13em;font-size:clamp(1.05rem,2.05vw,1.9rem);line-height:1.24;white-space:normal;text-align:center}
+:root .travel-guide header .mast.guide-mast-centered>.brand>.guide-mast-main{font-family:Georgia,'Times New Roman',serif;font-size:1.13em;line-height:1.06;font-weight:500;letter-spacing:-.025em;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:.12em}
+:root .travel-guide header .mast.guide-mast-centered>.brand>.guide-mast-sub{font-family:system-ui,Arial,sans-serif;font-style:normal;text-transform:uppercase;font-size:.64em;line-height:1.25;font-weight:600;letter-spacing:.085em;color:var(--ink)}
+:root .travel-guide header .mast.guide-mast-centered>.theme-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+:root .travel-guide .travel-return .button,:root .travel-guide .travel-end .button,:root .travel-guide .travel-card a.button,
+:root[data-theme="light"] .travel-guide .travel-return .button,:root[data-theme="light"] .travel-guide .travel-end .button,:root[data-theme="light"] .travel-guide .travel-card a.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 18px;border-radius:999px;background:#e4bd76;color:#181411;border:1px solid #e4bd76;text-decoration:none}
+:root .travel-guide .travel-return .button:hover,:root .travel-guide .travel-end .button:hover,:root .travel-guide .travel-card a.button:hover{background:#f1ce8b;border-color:#f1ce8b;color:#181411}
+@media(max-width:760px){
+ :root .travel-guide header .mast.guide-mast-centered{padding:13px 0}
+ :root .travel-guide header .mast.guide-mast-centered>.brand{width:calc(100% - 88px);max-width:calc(100% - 88px);height:5.2em;min-height:5.2em;font-size:clamp(1.02rem,4.35vw,1.4rem)}
+ :root .travel-guide header .mast.guide-mast-centered>.brand>.guide-mast-main{font-size:clamp(.95rem,4.7vw,1.43rem)}
+ :root .travel-guide header .mast.guide-mast-centered>.brand>.guide-mast-sub{font-size:clamp(.62rem,2.9vw,.9rem)}
+}

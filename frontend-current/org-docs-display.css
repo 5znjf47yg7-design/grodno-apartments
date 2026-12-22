@@ -62,11 +62,289 @@
 .home #daily-search .hero-number-field{color:var(--muted)}
 .home #daily-search input{height:46px;min-height:46px}
 :root:not([data-theme="light"]) .home.daily-home #daily-search label{color:var(--ink)}
-:root:not([data-theme="light"]) .home.daily-home #daily-search .button:not(.secondary){background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
-:root:not([data-theme="light"]) .home.daily-home #daily-search .button:not(.secondary):hover{background:#fff;color:#17191b;border-color:#fff}
+:root:not([data-theme="light"]) .home.daily-home #daily-search .button:not(.secondary){background:#e4bd76;color:#181411;border-color:#e4bd76}
+:root:not([data-theme="light"]) .home.daily-home #daily-search .button:not(.secondary):hover{background:#f1ce8b;color:#181411;border-color:#f1ce8b}
 
 /* Search labels share a light neutral gray; the result is deliberately quieter. */
 :root:not([data-theme="light"]) .home:not(.daily-home) #daily-search label,:root:not([data-theme="light"]) .home.daily-home #daily-search label{color:#c4c6c8}
 :root[data-theme="light"] .home #daily-search label{color:#6b7076}
 :root:not([data-theme="light"]) .home #daily-search-result{color:#85888c}
 :root[data-theme="light"] .home #daily-search-result{color:#565a60}
+
+:root[data-theme="light"] .home #apartments .org-docs article{border-color:#d5d8dc}
+.home header .mast.mast-centered{display:flex;justify-content:center;align-items:center;text-align:center;padding:15px 0;min-height:77px}
+.home header .mast.mast-centered>.brand{display:block;flex:0 1 auto;width:100%;max-width:100%;min-height:0;font-size:clamp(1.05rem,2.05vw,1.9rem);line-height:1.24;text-align:center;text-wrap:balance}
+.home nav.catalog-modes-aligned{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 46px;align-items:stretch;gap:.65rem;max-width:1000px;padding-block:.65rem}
+.home nav.catalog-modes-aligned .catalog-mode-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;max-width:none;width:100%;padding:0}
+.home nav.catalog-modes-aligned .button{min-width:0;width:100%;min-height:42px;border-radius:14px;display:grid;place-items:center;text-align:center;white-space:normal;text-wrap:balance;margin:0;padding:.35rem .3rem}
+.home nav.catalog-modes-aligned>.mast-guide.button.secondary{background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+.home nav.catalog-modes-aligned>.mast-guide.button.secondary:hover{background:#d7d9de;color:#17191b;border-color:#d7d9de}
+:root:not([data-theme="light"]) .home nav.catalog-modes-aligned>.mast-guide.button.secondary{background:#373a3d;color:#eef0f2;border-color:#55585c}
+:root:not([data-theme="light"]) .home nav.catalog-modes-aligned>.mast-guide.button.secondary:hover{background:#45484d;color:#fff;border-color:#6a6e73}
+.home nav.catalog-modes-aligned>.theme-toggle{width:46px;min-height:42px;display:grid;place-items:center;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.home nav.catalog-modes-aligned>.theme-toggle[hidden]{display:none}
+@media(max-width:760px){.home header .mast.mast-centered{min-height:0;padding:13px 0}.home header .mast.mast-centered>.brand{font-size:clamp(1.02rem,4.35vw,1.4rem)}.home nav.catalog-modes-aligned{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 41px;gap:5px}.home nav.catalog-modes-aligned .catalog-mode-buttons{gap:5px}.home nav.catalog-modes-aligned .button{min-height:44px;font-size:clamp(.65rem,2.8vw,.9rem);padding:4px 2px;line-height:1.15}.home nav.catalog-modes-aligned>.theme-toggle{width:41px}}
+
+/* Equal masthead geometry in both modes; explicit active/inactive colors. */
+.home header .mast.mast-centered>.brand{display:flex;flex-direction:column;justify-content:center;align-items:center;height:2.48em;min-height:2.48em;flex-shrink:0}
+.home nav.catalog-modes-aligned .catalog-mode-buttons>.button{height:42px;min-height:42px;box-sizing:border-box;transition:background-color .15s,color .15s,border-color .15s}
+:root .home nav.catalog-modes-aligned .catalog-mode-buttons>.button:not([aria-current]){background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+:root .home nav.catalog-modes-aligned .catalog-mode-buttons>.button:not([aria-current]):hover{background:#c9cdd2;color:#111315;border-color:#c9cdd2}
+:root .home:not(.daily-home) nav.catalog-modes-aligned .catalog-mode-buttons>.button[aria-current="page"]{background:#e4bd76;color:#181411;border-color:#e4bd76}
+:root .home:not(.daily-home) nav.catalog-modes-aligned .catalog-mode-buttons>.button[aria-current="page"]:hover{background:#f1ce8b;color:#181411;border-color:#f1ce8b}
+:root .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons>.button[aria-current="page"]{background:#34373b;color:#fff;border-color:#73777c}
+:root .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons>.button[aria-current="page"]:hover{background:#45484d;color:#fff;border-color:#8c9095}
+@media(max-width:760px){.home header .mast.mast-centered>.brand{height:3.72em;min-height:3.72em}.home nav.catalog-modes-aligned .catalog-mode-buttons>.button{height:44px;min-height:44px}}
+@media(max-width:360px){.home header .mast.mast-centered>.brand{height:4.96em;min-height:4.96em}}
+
+/* Avoid transient colors on navigation and equalize the lead copy height. */
+.home nav.catalog-modes-aligned .catalog-mode-buttons>.button{transition:none}
+.home .hero-copy .lede{min-height:5.25em}
+@media(max-width:760px){.home .hero-copy .lede{min-height:6.5em}}
+
+/* Prefer shared geometry over the inline server default. */
+.home .hero-grid .hero-copy .lede{min-height:5.25em}
+@media(max-width:760px){.home .hero-grid .hero-copy .lede{min-height:6.5em}}
+/* On hover (or press), move the current section's accent to the other segment. */
+.home:not(.daily-home) .catalog-mode-buttons{--segment-accent:#e4bd76;--segment-ink:#181411;--segment-border:#e4bd76}
+.home.daily-home .catalog-mode-buttons{--segment-accent:#34373b;--segment-ink:#fff;--segment-border:#73777c}
+@media(hover:hover) and (pointer:fine){
+ :root .home nav.catalog-modes-aligned .catalog-mode-buttons:has(>.button:not([aria-current]):hover)>.button[aria-current="page"]{background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+ :root .home nav.catalog-modes-aligned .catalog-mode-buttons>.button:not([aria-current]):hover{background:var(--segment-accent);color:var(--segment-ink);border-color:var(--segment-border)}
+}
+:root .home nav.catalog-modes-aligned .catalog-mode-buttons:has(>.button:not([aria-current]):active)>.button[aria-current="page"]{background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+:root .home nav.catalog-modes-aligned .catalog-mode-buttons>.button:not([aria-current]):active{background:var(--segment-accent);color:var(--segment-ink);border-color:var(--segment-border)}
+
+/* More compact navigation, and a clear separation for the independent city guide. */
+.home nav.catalog-modes-aligned{max-width:830px;column-gap:20px;align-items:center}
+.home nav.catalog-modes-aligned .catalog-mode-buttons{gap:7px}
+.home nav.catalog-modes-aligned .catalog-mode-buttons>.button,.home nav.catalog-modes-aligned>.mast-guide.button{height:34px;min-height:34px;box-sizing:border-box;padding:.2rem .3rem}
+.home .hero-grid #daily-search label{font-weight:550}
+:root:not([data-theme="light"]) .home.daily-home .catalog-mode-buttons{--segment-accent:#e5e7eb;--segment-ink:#17191b;--segment-border:#e5e7eb}
+:root:not([data-theme="light"]) .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons>.button[aria-current="page"]{background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+:root:not([data-theme="light"]) .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons>.button[aria-current="page"]:hover{background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+:root:not([data-theme="light"]) .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons>.button:not([aria-current]){background:#34373b;color:#f5f6f7;border-color:#666a6e}
+@media(hover:hover) and (pointer:fine){
+ :root:not([data-theme="light"]) .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons:has(>.button:not([aria-current]):hover)>.button[aria-current="page"]{background:#34373b;color:#f5f6f7;border-color:#666a6e}
+ :root:not([data-theme="light"]) .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons>.button:not([aria-current]):hover{background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+}
+:root:not([data-theme="light"]) .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons:has(>.button:not([aria-current]):active)>.button[aria-current="page"]{background:#34373b;color:#f5f6f7;border-color:#666a6e}
+:root:not([data-theme="light"]) .home.daily-home nav.catalog-modes-aligned .catalog-mode-buttons>.button:not([aria-current]):active{background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+@media(max-width:760px){.home nav.catalog-modes-aligned{column-gap:9px}.home nav.catalog-modes-aligned .catalog-mode-buttons{gap:4px}.home nav.catalog-modes-aligned .catalog-mode-buttons>.button,.home nav.catalog-modes-aligned>.mast-guide.button{height:38px;min-height:38px;padding:3px 2px}}
+
+/* Position the two mode buttons directly above the calendar's horizontal boundaries. */
+.home nav.catalog-modes-aligned{max-width:none;box-sizing:border-box;grid-template-columns:minmax(0,var(--mode-width,45%)) minmax(0,248px) 46px;justify-content:start;padding-inline-start:var(--mode-inset,0px)}
+@media(max-width:760px){.home nav.catalog-modes-aligned{grid-template-columns:minmax(0,var(--mode-width,50%)) minmax(0,1fr) 41px}}
+
+/* Light filters keep a subtle separation without a black outline. */
+:root[data-theme="light"] .home #catalog-filters .catalog-filters-row select{border:1px solid #d5d8dc;color:#454b53;background:#fff;box-shadow:none}
+:root[data-theme="light"] .home #catalog-filters .catalog-filters-row select:hover{border-color:#b9bdc2}
+
+:root[data-theme="light"] .home #cards .card .gallery-button{border-color:transparent;box-shadow:none;background:#e8ebee;color:#30343a}
+:root[data-theme="light"] .home #cards .card .gallery-button:hover{border-color:transparent;background:#dce1e6;color:#202124}
+
+/* Split the mode selector from guide/theme tools and increase label weight. */
+.home nav.catalog-modes-aligned{grid-template-columns:minmax(0,var(--mode-width,45%)) minmax(0,1fr) minmax(0,248px) 46px;justify-content:stretch}
+.home nav.catalog-modes-aligned .catalog-mode-buttons{grid-column:1}
+.home nav.catalog-modes-aligned>.mast-guide.button{grid-column:3}
+.home nav.catalog-modes-aligned>.theme-toggle{grid-column:4}
+.home .hero-grid #daily-search label{font-weight:700}
+@media(min-width:761px){.home.daily-home header .mast.mast-centered>.brand{flex-direction:row;gap:.22em;flex-wrap:nowrap;white-space:nowrap;justify-content:center;align-items:center}}
+@media(max-width:760px){.home nav.catalog-modes-aligned{grid-template-columns:minmax(0,var(--mode-width,50%)) minmax(0,1fr) 41px}.home nav.catalog-modes-aligned>.mast-guide.button{grid-column:2}.home nav.catalog-modes-aligned>.theme-toggle{grid-column:3}}
+
+/* Tourist booking: match the approved compact calculator layout, preserving its own rates. */
+.home.daily-home #request-form .guest-row{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto minmax(80px,auto);align-items:start;row-gap:4px}
+.home.daily-home #request-form .guest-field{grid-row:1;grid-column:1/-1}
+.home.daily-home #request-form .guest-field input[name="guests"]{width:96px;max-width:100%;justify-self:start;box-sizing:border-box}
+.home.daily-home #request-form :is(#night-formula,#guest-rate-preview){grid-row:2;grid-column:1/-1;align-self:start;min-width:0;white-space:normal;overflow-wrap:normal}
+.home.daily-home #request-form[data-guest-rate-preview] #guest-rate-preview{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;padding:2px 0 0;min-height:0;font-size:.84rem;line-height:1.2;color:var(--ink)}
+.home.daily-home #request-form #guest-rate-preview span:first-child,.home.daily-home #request-form #guest-rate-preview span:last-child{font-size:.76rem;line-height:1.2;color:var(--muted);font-weight:500}
+.home.daily-home #request-form #guest-rate-preview span:nth-child(2),.home.daily-home #request-form #guest-rate-preview span:nth-child(3){font-size:.84rem;font-weight:650;white-space:normal}
+.home.daily-home #request-form #guest-hint{grid-row:3;grid-column:1/-1;margin:0;align-self:start}
+.home.daily-home #request-form #guest-hint[data-redundant-guest-prompt]{display:none}
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview{grid-row:1/3;grid-column:2;align-self:start;margin-top:25px;display:grid;grid-template-rows:minmax(43px,auto) auto;gap:2px;padding:0;min-width:0}
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line{align-self:center;line-height:1.25;font-size:clamp(.72rem,1.05vw,.85rem);font-weight:550;white-space:normal;overflow-wrap:normal;color:var(--ink)}
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line strong{white-space:nowrap;color:var(--ink);font-weight:750}
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-note{font-size:.72rem;color:var(--muted);font-weight:400;line-height:1.15}
+:root:not([data-theme="light"]) .home.daily-home #request-form button[type="submit"]{background:#e4bd76;color:#181411;border-color:#e4bd76;border-radius:14px}
+:root:not([data-theme="light"]) .home.daily-home #request-form button[type="submit"]:hover{background:#f1ce8b;color:#181411;border-color:#f1ce8b}
+
+/* Corporate-style amber accents for the tourist request form, without changing its white CTA. */
+.home.daily-home #request-form .fields label{color:#e4bd76;font-weight:650}
+:root[data-theme="light"] .home.daily-home #request-form .fields label{color:#805a17}
+.home.daily-home #request-form .fields label :is(input,select,textarea){color:var(--ink)}
+.home.daily-home #request-form[data-guest-rate-preview] #guest-rate-preview span:nth-child(2),.home.daily-home #request-form[data-guest-rate-preview] #guest-rate-preview span:nth-child(3){color:var(--gold)}
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line strong{color:#e4bd76}
+:root[data-theme="light"] .home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line strong{color:#805a17}
+
+/* Labels are bold; the typed values and date segments remain regular. */
+.home #daily-search input,.home #request-form .fields :is(input,select,textarea){font-weight:400}
+.home #daily-search input[type=date]::-webkit-datetime-edit,.home #request-form input[type=date]::-webkit-datetime-edit{font-weight:400}
+.home #daily-search input[type=date]::-webkit-datetime-edit-fields-wrapper,.home #request-form input[type=date]::-webkit-datetime-edit-fields-wrapper{font-weight:400}
+
+.home #request-form .select-in-catalog{grid-column:1/-1;justify-self:start;width:max-content;max-width:100%;min-height:34px;padding:6px 12px;font-size:.82rem;font-weight:600;border-radius:12px}
+.home #request-form .request-contact{grid-column:1/-1}
+
+/* Independent guide at the right edge; theme switch stays in the heading. */
+.home nav.catalog-modes-aligned{grid-template-columns:minmax(0,var(--mode-width,45%)) minmax(0,1fr) minmax(0,248px);justify-content:stretch}
+.home nav.catalog-modes-aligned>.mast-guide.button{grid-column:3;justify-self:end;width:100%}
+.home header .mast.mast-centered>.brand{width:calc(100% - 104px);max-width:calc(100% - 104px)}
+@media(max-width:760px){
+ .home nav.catalog-modes-aligned{grid-template-columns:minmax(0,var(--mode-width,50%)) minmax(0,1fr)}
+ .home nav.catalog-modes-aligned>.mast-guide.button{grid-column:2;max-width:200px}
+ .home header .mast.mast-centered{padding-top:46px}
+ .home header .mast.mast-centered>.brand{width:100%;max-width:100%}
+}
+
+/* Refined two-line tourist mast, echoing the attorney site's Georgia typography. */
+.home header .mast.mast-centered>.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.13em;white-space:normal}
+.home header .mast.mast-centered>.brand>.mast-title-main{font-family:Georgia,'Times New Roman',serif;font-size:1.13em;line-height:1.06;font-weight:500;letter-spacing:-.025em;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:.12em}
+.home header .mast.mast-centered>.brand>.mast-title-sub{font-family:system-ui,Arial,sans-serif;font-style:normal;text-transform:uppercase;font-size:.64em;line-height:1.25;font-weight:600;letter-spacing:.085em;color:var(--ink)}
+@media(max-width:760px){.home header .mast.mast-centered>.brand>.mast-title-main{font-size:clamp(1.05rem,5vw,1.52rem)}.home header .mast.mast-centered>.brand>.mast-title-sub{font-size:clamp(.85rem,3.8vw,1.15rem)}}
+
+@media(max-width:760px){
+ .home header .mast.mast-centered{padding-top:13px}
+ .home header .mast.mast-centered>.brand{width:calc(100% - 88px);max-width:calc(100% - 88px);height:5.2em;min-height:5.2em}
+ .home header .mast.mast-centered>.brand>.mast-title-main{font-size:clamp(.95rem,4.7vw,1.43rem)}
+ .home header .mast.mast-centered>.brand>.mast-title-sub{font-size:clamp(.62rem,2.9vw,.9rem)}
+}
+
+/* Photo counts are quiet secondary controls in both dark catalog modes. */
+:root:not([data-theme="light"]) .home #cards .card .gallery-button,
+:root:not([data-theme="light"]) .home #cards .card .gallery-button:hover{border-color:transparent;box-shadow:none}
+
+/* Same rounded form controls in both audiences and color themes. */
+.home #request-form .fields :is(input[type="date"],input[type="number"],input[type="tel"],select){border-radius:999px;box-sizing:border-box}
+:root[data-theme="light"] .home:not(.daily-home) #request-form .fields label,
+:root[data-theme="light"] .home.daily-home #request-form .fields label{color:#000}
+
+/* Uniform logo style, with corporate subtitle sized to fit its longer wording. */
+.home:not(.daily-home) header .mast.mast-centered>.brand>.mast-title-sub{font-size:.55em;letter-spacing:.06em}
+@media(max-width:760px){.home:not(.daily-home) header .mast.mast-centered>.brand>.mast-title-sub{font-size:clamp(.59rem,2.4vw,.8rem);line-height:1.22}}
+:root[data-theme="light"] .home .hero-grid #daily-search label{color:#000}
+:root[data-theme="light"] .home #daily-search-result,
+:root[data-theme="light"] .home #daily-catalog-result{color:#777c82}
+
+/* Rounded primary and secondary actions in the booking form. */
+:root .home #request-form .select-in-catalog,
+:root .home #request-form button[type="submit"],
+:root:not([data-theme="light"]) .home.daily-home #request-form button[type="submit"]{border-radius:999px}
+
+/* More legible total and formula in both modes; wrap naturally rather than overflow. */
+.home:not(.daily-home) #request-form .guest-row,
+.home.daily-home #request-form .guest-row{grid-template-rows:auto minmax(112px,auto)}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line,
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line{font-size:clamp(1.38rem,2.1vw,1.65rem);line-height:1.16;font-weight:600;white-space:normal;overflow-wrap:normal}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line strong,
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line strong{font-size:inherit;font-weight:750}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-note,
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-note{font-size:.92rem;line-height:1.18}
+@media(max-width:520px){
+ .home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview,
+ .home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview{grid-row:2;grid-column:1/-1;margin-top:0;align-self:start;grid-template-rows:auto auto}
+}
+
+/* Keep the original two-stacked-line tourist logo after extending its style to organizations. */
+.home.daily-home header .mast.mast-centered>.brand,
+.home:not(.daily-home) header .mast.mast-centered>.brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.13em;white-space:normal}
+
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview span.calculation-line:first-child,
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview span.calculation-line:first-child{font-size:clamp(1.38rem,2.1vw,1.65rem);line-height:1.16;font-weight:600}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview span.calculation-note:last-child,
+.home.daily-home #request-form[data-guest-rate-calculation] #guest-rate-preview span.calculation-note:last-child{font-size:.92rem;line-height:1.18}
+
+/* Remove spare vertical space in both booking forms, preserving large calculated text. */
+.home #request-form{border-radius:26px}
+.home #request-form .fields{row-gap:8px}
+.home:not(.daily-home) #request-form .guest-row,
+.home.daily-home #request-form .guest-row{grid-template-rows:auto minmax(58px,auto)}
+@media(max-width:520px){
+ .home:not(.daily-home) #request-form .guest-row,
+ .home.daily-home #request-form .guest-row{grid-template-rows:auto minmax(76px,auto)}
+}
+/* Identical inward offset for all five native catalog select controls. */
+:root .home #catalog-filters .catalog-filters-row select{appearance:none;-webkit-appearance:none;padding-inline-end:34px;background-image:url("/filter-chevron.svg?v=1");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 12px}
+:root[data-theme="light"] .home #catalog-filters .catalog-filters-row select{background-image:url("/filter-chevron.svg?v=1");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 12px}
+/* Catalogue cards: independent full-width selection action below photo count and price. */
+:root .home #cards .card .actions{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center;gap:8px 10px;width:100%}
+:root .home #cards .card .actions .gallery-button{grid-column:1;grid-row:1;justify-self:start;border-radius:999px;white-space:nowrap}
+:root .home #cards .card .actions .rate{grid-column:2;grid-row:1;justify-self:end;text-align:right;white-space:normal;min-width:0}
+:root .home #cards .card .actions .select-flat{grid-column:1/-1;grid-row:2;display:flex;justify-content:center;align-items:center;width:100%;min-height:44px;border-radius:999px}
+
+.home #request-form .request-actions{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.home #request-form .request-actions>.button{width:100%;margin:0;min-height:44px;border-radius:999px}
+:root .home #request-form .request-actions>.telegram-open{background:#087eb5;color:#fff;border:1px solid #087eb5;text-align:center}
+:root .home #request-form .request-actions>.telegram-open:hover{background:#096b99;color:#fff;border-color:#096b99}
+.home #request-form .request-actions>.telegram-open[aria-disabled=true]{opacity:.55;cursor:default;pointer-events:none}
+.home #request-form .telegram-tip{font-size:.82rem;margin:6px 0 0;color:var(--muted)}
+@media(max-width:520px){.home #request-form .request-actions{grid-template-columns:1fr}}
+
+/* Both booking forms: secondary catalog action stays visually quiet in both themes. */
+:root .home #request-form a.button.secondary.select-in-catalog,
+:root[data-theme="light"] .home #request-form a.button.secondary.select-in-catalog{background:#e2e5e8;color:#17191b;border-color:#e2e5e8}
+:root .home #request-form a.button.secondary.select-in-catalog:hover,
+:root[data-theme="light"] .home #request-form a.button.secondary.select-in-catalog:hover{background:#d2d6da;color:#17191b;border-color:#d2d6da}
+
+/* Mobile: line up number inputs and show all five catalog filters without side scrolling. */
+@media(max-width:760px){
+ :root .home #daily-search .hero-number-field{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:6px;min-height:0}
+ :root .home #daily-search .hero-number-field input{margin-top:auto;flex-shrink:0}
+ :root .home #catalog-filters .catalog-filters-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;overflow:visible;padding:3px 0 8px}
+ :root .home #catalog-filters .catalog-filters-row select{grid-column:span 2;width:100%;max-width:100%;min-width:0;padding-inline:8px 22px;background-position:right 7px center;background-size:10px 10px;font-size:clamp(.72rem,2.7vw,.84rem)}
+ :root .home #catalog-filters .catalog-filters-row select:nth-child(n+4){grid-column:span 3}
+}
+
+:root:not([data-theme="light"]) .home #catalog-filters .catalog-filters-row select{background-image:url("/filter-chevron-gold.svg?v=1")}
+@media(max-width:760px){
+ :root .home #catalog-filters .catalog-filters-row select,
+ :root[data-theme="light"] .home #catalog-filters .catalog-filters-row select{min-height:37px;padding-block:5px;padding-inline:8px 22px;background-position:right 7px center;background-size:10px 10px}
+}
+
+/* Mobile filters size to the selected label and arrow, rather than equal columns. */
+@media(max-width:760px){
+ :root .home #catalog-filters .catalog-filters-row{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:5px;overflow:visible;padding:3px 0 8px}
+ :root .home #catalog-filters .catalog-filters-row select,
+ :root[data-theme="light"] .home #catalog-filters .catalog-filters-row select{box-sizing:border-box;flex:0 0 auto;field-sizing:content;width:var(--selected-filter-width,auto);max-width:100%;min-width:0;min-height:33px;padding:4px 19px 4px 6px;font-size:.71rem;background-position:right 6px center;background-size:9px 9px;text-align:start}
+}
+
+/* Accessible styled catalog dropdowns. The hidden native controls retain all filtering logic. */
+:root .home #catalog-filters .catalog-filters-row select[hidden]{display:none}
+:root .home #catalog-filters .catalog-filters-row{display:flex;flex-flow:row nowrap;justify-content:flex-start;align-items:center;gap:8px;overflow-x:auto;padding:3px 3px 14px;scrollbar-width:thin}
+:root .home #catalog-filters .catalog-filter-trigger{box-sizing:border-box;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:9px;min-height:44px;width:max-content;white-space:nowrap;margin:0;padding:7px 12px;border:1px solid var(--gold);border-radius:999px;background:var(--deep);color:var(--gold);font:600 .9rem/1.3 system-ui,sans-serif;cursor:pointer}
+:root .home #catalog-filters .catalog-filter-trigger .catalog-filter-arrow{width:12px;height:12px;flex-shrink:0;background: url("/filter-chevron-gold.svg?v=1") center/contain no-repeat}
+:root .home #catalog-filters .catalog-filter-trigger[aria-expanded=true] .catalog-filter-arrow{transform:rotate(180deg)}
+:root[data-theme="light"] .home #catalog-filters .catalog-filter-trigger{border-color:#d5d8dc;background:#fff;color:#454b53}
+:root[data-theme="light"] .home #catalog-filters .catalog-filter-trigger .catalog-filter-arrow{background-image:url("/filter-chevron.svg?v=1")}
+.catalog-filter-popup[hidden]{display:none}
+.catalog-filter-popup{position:fixed;z-index:10000;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;overflow:auto;padding:6px;border:1px solid #7e694c;border-radius:17px;background:#232426;box-shadow:0 9px 28px #0007;color:#f5f4f1}
+.catalog-filter-popup button{display:block;width:100%;margin:0;padding:8px 11px;text-align:left;border:0;border-radius:10px;background:transparent;color:inherit;font:500 .84rem/1.3 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.catalog-filter-popup button:is(:hover,:focus-visible){background:#393a3b;outline:none}
+.catalog-filter-popup button[aria-selected=true]{background:#e4bd76;color:#181411;font-weight:650}
+:root[data-theme="light"] .catalog-filter-popup{background:#fff;border-color:#d5d8dc;color:#222;box-shadow:0 9px 28px #2223}
+:root[data-theme="light"] .catalog-filter-popup button:is(:hover,:focus-visible){background:#e9ebee}
+:root[data-theme="light"] .catalog-filter-popup button[aria-selected=true]{background:#dfe3e7;color:#181411}
+@media(max-width:760px){
+ :root .home #catalog-filters .catalog-filters-row{gap:4px;padding:3px 0 14px}
+ :root .home #catalog-filters .catalog-filter-trigger{min-height:33px;padding:4px 5px;gap:4px;font-size:clamp(.65rem,2.4vw,.77rem)}
+ :root .home #catalog-filters .catalog-filter-trigger .catalog-filter-arrow{width:8px;height:8px}
+}
+/* Swipeable row without a visible scrollbar; catalogue starts closer beneath it. */
+@media(max-width:760px){
+ :root .home #catalog-filters{margin-bottom:12px}
+ :root .home #catalog-filters .catalog-filters-row{padding:3px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ :root .home #catalog-filters .catalog-filters-row::-webkit-scrollbar{display:none}
+}
+
+/* Keep the original full-height mobile photograph; omit only the tourist lead copy. */
+@media(max-width:760px){
+ :root .home.daily-home .hero-copy .daily-desktop-description{display:none}
+ :root .home.daily-home .hero-grid .hero-copy .lede{min-height:0;margin-bottom:0}
+}
+
+/* Mobile tourist dark search: let the photograph show through the search panel. */
+@media(max-width:760px){
+ :root:not([data-theme="light"]) .home.daily-home #daily-search{background:rgba(15,16,15,.30);border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(max-width:760px){
+ :root[data-theme="light"] .home.daily-home #daily-search{background:rgba(255,255,255,.30);border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+}

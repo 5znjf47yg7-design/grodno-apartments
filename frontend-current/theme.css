@@ -70,3 +70,19 @@ header .mast>.phone{width:auto}
 
 /* Neutral theme switch: white track, grey border and graphite thumb. */
 .theme-track,[aria-checked="true"] .theme-track{border-color:#9b9da1;background:#fff}.theme-track::before,[aria-checked="true"] .theme-track::before{background:#393c40}
+
+/* Consistent top-right switch on all apartment website pages. */
+header .mast{position:relative}
+header .mast>.theme-toggle{position:absolute;inset:2px 0 auto auto;z-index:2;justify-self:end}
+body:not(.home) header .mast>.brand{max-width:calc(100% - 54px)}
+@media(max-width:760px){
+ body:not(.home) header .mast{padding-top:44px}
+ body:not(.home) header .mast>.brand{max-width:100%}
+}
+
+/* Keep the switch in the far-right column, centered vertically in the header. */
+header .mast>.theme-toggle{top:50%;bottom:auto;transform:translateY(-50%)}
+@media(max-width:760px){
+ body:not(.home) header .mast{padding-top:12px}
+ body:not(.home) header .mast>.brand{max-width:calc(100% - 54px)}
+}

@@ -1,4 +1,4 @@
-(()=>{if(document.body.classList.contains('daily-home'))return;
+(()=>{
 const form=document.querySelector('#request-form'), price=document.querySelector('#night-formula');
 if(!form||!price)return;
 const guestLabel=form.querySelector('.guest-field');if(guestLabel){const textNode=Array.from(guestLabel.childNodes).find(node=>node.nodeType===3&&node.textContent.trim()==='Гостей');if(textNode)textNode.textContent='Укажите количество гостей';}
