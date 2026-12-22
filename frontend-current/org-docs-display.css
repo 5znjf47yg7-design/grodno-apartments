@@ -1,0 +1,72 @@
+.home #apartments .org-docs{grid-template-columns:repeat(4,minmax(0,1fr))}.home #apartments .org-docs article{border:3px solid #44474b}@media(max-width:760px){.home #apartments .org-docs{grid-template-columns:minmax(0,1fr)}}
+
+.home .daily-search label{text-align:center}
+
+.home .daily-search label{text-align:center;text-indent:-1rem}.home .daily-search input[type=date]{text-align:center;text-indent:0}.home .daily-search input[type=date]::-webkit-datetime-edit{flex:1;text-align:center}.home .daily-search input[type=date]::-webkit-datetime-edit-fields-wrapper{text-align:center}.home .daily-search input[type=date]::-webkit-date-and-time-value{text-align:center}
+
+.home #apartments .org-docs article{justify-content:flex-start;min-height:104px;padding:12px 14px}.home #apartments .org-docs strong{min-height:2.4em;display:block}.home #apartments .org-docs span{margin-top:5px}@media(max-width:760px){.home #apartments .org-docs article{min-height:72px}.home #apartments .org-docs strong{min-height:0}}.home #request-form[data-guest-rate-preview] #night-formula{display:none!important}.home #guest-rate-preview[hidden]{display:none!important}.home #guest-rate-preview{white-space:normal;overflow-wrap:anywhere;line-height:1.35}.home #guest-rate-preview span{display:block}
+
+/* Keep the preliminary rates readable even in the narrow mobile booking form. */
+.home #request-form[data-guest-rate-preview] .guest-field{grid-column:1/-1}
+.home #request-form[data-guest-rate-preview] #guest-rate-preview{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:5px;min-height:0;padding:9px 0 2px;font-size:.95rem;line-height:1.4;white-space:normal;overflow-wrap:normal;word-break:normal}
+.home #request-form #guest-rate-preview span{display:block;white-space:normal;overflow-wrap:normal}
+.home #request-form #guest-rate-preview span:first-child,.home #request-form #guest-rate-preview span:last-child{color:var(--muted);font-size:.82rem;font-weight:500}
+.home #request-form #guest-rate-preview span:nth-child(2),.home #request-form #guest-rate-preview span:nth-child(3){font-weight:650;white-space:nowrap;font-size:clamp(.83rem,3.8vw,.95rem)}
+
+.home #request-form[data-guest-count-empty] #night-formula{display:none!important}
+.home #request-form[data-guest-count-empty] .guest-field{grid-column:1/-1}
+.home #request-form #guest-rate-preview span:nth-child(2),.home #request-form #guest-rate-preview span:nth-child(3){font-size:.87rem;white-space:normal}
+
+.home:not(.daily-home) #request-form .fields label{color:#e4bd76;font-weight:650}
+:root[data-theme="light"] .home:not(.daily-home) #request-form .fields label{color:#805a17}
+.home:not(.daily-home) #request-form .fields label :is(input,select,textarea){color:var(--ink)}
+
+/* Allocate the pricing area before guest entry so following fields never jump. */
+.home:not(.daily-home) #request-form .guest-row{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(124px,auto) minmax(2.6em,auto);align-items:start}
+.home:not(.daily-home) #request-form .guest-field{grid-row:1;grid-column:1/-1}
+.home:not(.daily-home) #request-form :is(#night-formula,#guest-rate-preview){grid-row:2;grid-column:1/-1;align-self:start;white-space:normal;min-width:0}
+.home:not(.daily-home) #request-form #guest-hint{grid-row:3;grid-column:1/-1;align-self:start;margin:0}
+.home:not(.daily-home) #request-form[data-guest-count-empty] #guest-hint{grid-row:2;padding-top:9px}
+
+.home:not(.daily-home) #request-form .guest-field input[name="guests"]{width:96px;max-width:100%;justify-self:start;box-sizing:border-box}
+
+/* Compact preview: one heading, two rates and a short note. */
+.home:not(.daily-home) #request-form .guest-row{grid-template-rows:auto minmax(80px,auto);row-gap:4px}
+.home:not(.daily-home) #request-form[data-guest-rate-preview] #guest-rate-preview{gap:1px;padding:2px 0 0;font-size:.84rem;line-height:1.2}
+.home:not(.daily-home) #request-form #guest-rate-preview span:first-child,.home:not(.daily-home) #request-form #guest-rate-preview span:last-child{font-size:.76rem;line-height:1.2}
+.home:not(.daily-home) #request-form #guest-rate-preview span:nth-child(2),.home:not(.daily-home) #request-form #guest-rate-preview span:nth-child(3){font-size:.84rem}
+.home:not(.daily-home) #request-form[data-guest-rate-preview] #guest-hint{display:none}
+.home:not(.daily-home) #request-form[data-guest-count-empty] #guest-hint{padding-top:2px}
+
+.home:not(.daily-home) #request-form #guest-hint[data-redundant-guest-prompt]{display:none}
+
+/* With dates selected, show the estimate beside the small guest-count input. */
+.home:not(.daily-home) #request-form .guest-row{grid-template-columns:104px minmax(0,1fr)}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview{grid-column:2;grid-row:1/3;align-self:center;gap:3px;padding:24px 0 0;min-width:0}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview span:first-child{color:var(--ink);font-weight:600;font-size:.84rem}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview span:nth-child(3){font-size:1.02rem;font-weight:750;color:#e4bd76}
+:root[data-theme="light"] .home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview span:nth-child(3){color:#805a17}
+
+/* Align the inline calculation with the numeric input, not the whole guest area. */
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview{grid-row:1/3;grid-column:2;align-self:start;margin-top:25px;display:grid;grid-template-rows:minmax(43px,auto) auto;gap:2px;padding:0;min-width:0}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line{align-self:center;line-height:1.25;font-size:clamp(.72rem,1.05vw,.85rem);font-weight:550;white-space:normal;overflow-wrap:normal}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line strong{white-space:nowrap;color:#e4bd76;font-weight:750}
+:root[data-theme="light"] .home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-line strong{color:#805a17}
+.home:not(.daily-home) #request-form[data-guest-rate-calculation] #guest-rate-preview .calculation-note{font-size:.72rem;color:var(--muted);font-weight:400;line-height:1.15}
+
+/* Shared main search: two equal rows of controls. */
+.home #daily-search .hero-number-field{grid-column:auto;justify-items:stretch;text-align:center;text-indent:0;font:inherit;font-size:.86rem;color:inherit;font-weight:inherit}
+.home #daily-search .hero-number-field input{width:100%;max-width:100%;border-radius:999px;text-align:center;text-indent:0;color:inherit}
+
+/* Match label color and all four field heights in both themes. */
+.home #daily-search .hero-number-field{color:var(--muted)}
+.home #daily-search input{height:46px;min-height:46px}
+:root:not([data-theme="light"]) .home.daily-home #daily-search label{color:var(--ink)}
+:root:not([data-theme="light"]) .home.daily-home #daily-search .button:not(.secondary){background:#e5e7eb;color:#17191b;border-color:#e5e7eb}
+:root:not([data-theme="light"]) .home.daily-home #daily-search .button:not(.secondary):hover{background:#fff;color:#17191b;border-color:#fff}
+
+/* Search labels share a light neutral gray; the result is deliberately quieter. */
+:root:not([data-theme="light"]) .home:not(.daily-home) #daily-search label,:root:not([data-theme="light"]) .home.daily-home #daily-search label{color:#c4c6c8}
+:root[data-theme="light"] .home #daily-search label{color:#6b7076}
+:root:not([data-theme="light"]) .home #daily-search-result{color:#85888c}
+:root[data-theme="light"] .home #daily-search-result{color:#565a60}
